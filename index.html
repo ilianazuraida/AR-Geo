@@ -3,191 +3,65 @@
 <html lang="ms">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>AR-Geo | Teroka Bentuk 3D</title>
-
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AR-Geo V4 | Prisma dan Bukan Prisma</title>
 <style>
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #eff6f8;
-  color: #25475b;
-}
-
-header {
-  background: #dcecf4;
-  padding: 20px 12px;
-  text-align: center;
-}
-
-h1 { margin: 0; font-size: 32px; }
-header p { margin: 8px 0 0; }
-
-main {
-  max-width: 860px;
-  margin: auto;
-  padding: 14px;
-}
-
-.viewer {
-  position: relative;
-  height: min(65vh, 560px);
-  min-height: 330px;
-  overflow: hidden;
-  border-radius: 18px;
-  background: #18303d;
-}
-
-#camera {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-#overlay {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-
-#ar3d {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  touch-action: none;
-}
-
-#ar3d canvas {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.badge {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  z-index: 5;
-  background: #ffffffed;
-  color: #28566d;
-  border-radius: 12px;
-  padding: 9px 12px;
-  font-size: 13px;
-  font-weight: bold;
-  pointer-events: none;
-}
-
-.hint {
-  position: absolute;
-  bottom: 12px;
-  left: 12px;
-  right: 12px;
-  z-index: 5;
-  padding: 10px;
-  border-radius: 12px;
-  background: #18303ddd;
-  color: white;
-  text-align: center;
-  font-size: 13px;
-  pointer-events: none;
-}
-
-.buttons {
-  display: flex;
-  gap: 10px;
-  margin: 14px 0;
-}
-
-button {
-  flex: 1;
-  padding: 14px;
-  border: 0;
-  border-radius: 12px;
-  background: #397d9b;
-  color: white;
-  font-size: 15px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-button.secondary { background: #647f8e; }
-button:disabled { opacity: 0.5; }
-
-.panel {
-  background: white;
-  border-radius: 18px;
-  padding: 18px;
-  margin: 12px 0;
-  box-shadow: 0 2px 12px #24445912;
-}
-
-.panel h2 { margin: 0 0 10px; }
-.muted { color: #617c89; }
-ul { line-height: 1.8; padding-left: 22px; }
-
-footer {
-  padding: 18px;
-  text-align: center;
-  font-size: 12px;
-  color: #6c8590;
-}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#edf5f8;color:#26495d}
+header{text-align:center;background:#dcecf4;padding:18px 10px}
+h1{margin:0;font-size:32px}
+header p{margin:7px 0 0}
+main{max-width:850px;margin:auto;padding:14px}
+.viewer{position:relative;height:min(65vh,560px);min-height:330px;background:#18303d;border-radius:18px;overflow:hidden}
+#camera{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#ar3d{position:absolute;inset:0;z-index:3;touch-action:none}
+#ar3d canvas{display:block;width:100%;height:100%}
+.badge{position:absolute;top:12px;left:12px;z-index:5;background:#ffffffeb;padding:9px 12px;border-radius:12px;font-weight:bold;font-size:13px;color:#28566d;pointer-events:none}
+.hint{position:absolute;bottom:12px;left:12px;right:12px;z-index:5;background:#18303ddd;color:white;padding:10px;border-radius:12px;text-align:center;font-size:13px;pointer-events:none}
+.buttons{display:flex;gap:10px;margin:14px 0}
+button{flex:1;padding:14px;border:0;border-radius:12px;background:#397d9b;color:white;font-size:15px;font-weight:bold;cursor:pointer}
+button.secondary{background:#647f8e}
+button:disabled{opacity:.5}
+.panel{background:white;border-radius:18px;padding:18px;margin:12px 0;box-shadow:0 2px 12px #24445912}
+.panel h2{margin:0 0 10px}
+.muted{color:#617c89}
+ul{line-height:1.8;padding-left:22px}
+footer{text-align:center;padding:18px;color:#6c8590;font-size:12px}
 </style>
 </head>
-
 <body>
 
 <header>
-  <h1>AR-Geo</h1>
-  <p>Teroka Bentuk Geometri 3D • Tahun 3</p>
+<h1>AR-Geo</h1>
+<p>Teroka Prisma dan Bukan Prisma • Tahun 3</p>
 </header>
 
 <main>
-
 <section class="viewer">
-  <video id="camera" autoplay muted playsinline></video>
-  <canvas id="overlay"></canvas>
-  <div id="ar3d"></div>
-
-  <div class="badge" id="badge">
-    Sedia untuk mengimbas
-  </div>
-
-  <div class="hint">
-    Halakan kamera kepada objek.
-    Seret untuk putar • Cubit untuk zum.
-  </div>
+<video id="camera" autoplay muted playsinline></video>
+<canvas id="overlay"></canvas>
+<div id="ar3d"></div>
+<div class="badge" id="badge">Sedia untuk mengimbas</div>
+<div class="hint">Halakan kamera kepada objek • Seret untuk putar • Cubit untuk zum</div>
 </section>
 
 <div class="buttons">
-  <button id="start">Buka Kamera</button>
-  <button id="stop" class="secondary">Tutup Kamera</button>
+<button id="start">Buka Kamera</button>
+<button id="stop" class="secondary">Tutup Kamera</button>
 </div>
 
 <section class="panel">
-  <h2>Status</h2>
-  <p id="status">Kamera belum dibuka.</p>
-  <p id="detected" class="muted">Objek dikesan: —</p>
-  <p id="modelStatus" class="muted">
-    Model pengecaman tambahan belum diperiksa.
-  </p>
+<h2>Status Pengesanan</h2>
+<p id="status">Kamera belum dibuka.</p>
+<p id="detected" class="muted">Objek dikesan: —</p>
+<p id="modelStatus" class="muted">Model tambahan belum diperiksa.</p>
 </section>
 
 <section class="panel">
-  <h2>Maklumat Bentuk Geometri</h2>
-  <div id="info">
-    <p class="muted">
-      Buka kamera dan halakan kepada objek
-      untuk meneroka bentuk geometri 3D.
-    </p>
-  </div>
+<h2>Maklumat Geometri</h2>
+<div id="info">Halakan kamera kepada objek untuk meneroka bentuk 3D.</div>
 </section>
-
 </main>
 
 <footer>AR-Geo | Matematik Tahun 3</footer>
@@ -197,704 +71,419 @@ footer {
 <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8.5/dist/teachablemachine-image.min.js"></script>
 
 <script type="module">
+import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js";
 
-import * as THREE from
-"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js";
+const video=document.getElementById("camera");
+const overlay=document.getElementById("overlay");
+const ctx=overlay.getContext("2d");
+const host=document.getElementById("ar3d");
+const badge=document.getElementById("badge");
+const statusEl=document.getElementById("status");
+const detectedEl=document.getElementById("detected");
+const modelStatus=document.getElementById("modelStatus");
+const info=document.getElementById("info");
+const startBtn=document.getElementById("start");
 
-// ELEMEN
-
-const video = document.getElementById("camera");
-const overlay = document.getElementById("overlay");
-const ctx = overlay.getContext("2d");
-const host = document.getElementById("ar3d");
-const badge = document.getElementById("badge");
-const statusEl = document.getElementById("status");
-const detectedEl = document.getElementById("detected");
-const modelStatus = document.getElementById("modelStatus");
-const info = document.getElementById("info");
-const startBtn = document.getElementById("start");
-
-// MAKLUMAT GEOMETRI
-
-const DATA = {
-  kubus: {
-    category: "Prisma",
-    facts: [
-      "6 permukaan rata berbentuk segi empat sama",
-      "8 bucu",
-      "12 tepi"
-    ]
-  },
-  kuboid: {
-    category: "Prisma",
-    facts: [
-      "6 permukaan rata",
-      "8 bucu",
-      "12 tepi"
-    ]
-  },
-  "prisma segi tiga": {
-    category: "Prisma",
-    facts: [
-      "5 permukaan rata",
-      "6 bucu",
-      "9 tepi"
-    ]
-  },
-  kon: {
-    category: "Bukan prisma",
-    facts: [
-      "1 permukaan rata berbentuk bulatan",
-      "1 permukaan melengkung",
-      "1 bucu",
-      "1 tepi melengkung"
-    ]
-  },
-  silinder: {
-    category: "Bukan prisma",
-    facts: [
-      "2 permukaan rata berbentuk bulatan",
-      "1 permukaan melengkung",
-      "0 bucu",
-      "2 tepi melengkung"
-    ]
-  },
-  sfera: {
-    category: "Bukan prisma",
-    facts: [
-      "1 permukaan melengkung",
-      "0 bucu",
-      "0 tepi"
-    ]
-  },
-  "piramid segi empat sama": {
-    category: "Bukan prisma",
-    facts: [
-      "5 permukaan rata",
-      "5 bucu",
-      "8 tepi"
-    ]
-  }
+const DATA={
+"kubus":{category:"Prisma",facts:["6 permukaan rata berbentuk segi empat sama","8 bucu","12 tepi"]},
+"kuboid":{category:"Prisma",facts:["6 permukaan rata","8 bucu","12 tepi"]},
+"prisma segi tiga":{category:"Prisma",facts:["5 permukaan rata","6 bucu","9 tepi"]},
+"kon":{category:"Bukan prisma",facts:["1 permukaan rata berbentuk bulatan","1 permukaan melengkung","1 bucu","1 tepi melengkung"]},
+"silinder":{category:"Bukan prisma",facts:["2 permukaan rata berbentuk bulatan","1 permukaan melengkung","0 bucu","2 tepi melengkung"]},
+"sfera":{category:"Bukan prisma",facts:["1 permukaan melengkung","0 permukaan rata","0 bucu","0 tepi"]},
+"piramid segi empat sama":{category:"Bukan prisma",facts:["5 permukaan rata","5 bucu","8 tepi"]}
 };
 
-// COCO-SSD: OBJEK YANG BOLEH DIKENALI
-
-const cocoMapping = {
-  "sports ball": "sfera",
-  "bottle": "silinder",
-  "cup": "silinder",
-  "book": "kuboid",
-  "laptop": "kuboid",
-  "keyboard": "kuboid",
-  "suitcase": "kuboid",
-  "cell phone": "kuboid",
-  "remote": "kuboid",
-  "tv": "kuboid"
+const cocoMapping={
+"sports ball":"sfera",
+"bottle":"silinder",
+"cup":"silinder",
+"book":"kuboid",
+"laptop":"kuboid",
+"keyboard":"kuboid",
+"suitcase":"kuboid",
+"cell phone":"kuboid",
+"remote":"kuboid",
+"tv":"kuboid"
 };
 
-// MODEL KHAS: NAMA KELAS LATIHAN
-// Pastikan nama kelas dalam Teachable Machine
-// sama dengan salah satu nama di bawah.
-
-const customMapping = {
-  "dice": "kubus",
-  "dadu": "kubus",
-  "cube tissue box": "kubus",
-  "kotak tisu kubus": "kubus",
-  "party hat": "kon",
-  "topi parti": "kon",
-  "triangular prism tent": "prisma segi tiga",
-  "khemah prisma segi tiga": "prisma segi tiga",
-  "square pyramid tent": "piramid segi empat sama",
-  "khemah piramid": "piramid segi empat sama",
-  "kubus": "kubus",
-  "kuboid": "kuboid",
-  "kon": "kon",
-  "silinder": "silinder",
-  "sfera": "sfera",
-  "prisma segi tiga": "prisma segi tiga",
-  "piramid segi empat sama": "piramid segi empat sama"
+const customMapping={
+"kubus":"kubus",
+"rubiks cube":"kubus",
+"rubik cube":"kubus",
+"dice":"kubus",
+"dadu":"kubus",
+"cube tissue box":"kubus",
+"kuboid":"kuboid",
+"silinder":"silinder",
+"sfera":"sfera",
+"ball":"sfera",
+"kon":"kon",
+"party hat":"kon",
+"prisma segi tiga":"prisma segi tiga",
+"triangular prism tent":"prisma segi tiga",
+"piramid segi empat sama":"piramid segi empat sama",
+"square pyramid tent":"piramid segi empat sama",
+"background":null,
+"tiada bentuk":null
 };
 
-let stream = null;
-let cocoModel = null;
-let customModel = null;
-let customChecked = false;
-let running = false;
-let session = 0;
-let currentShape = null;
-let mesh = null;
-let zoom = 4.2;
-let lastSeen = 0;
+let stream=null,cocoModel=null,customModel=null;
+let customChecked=false,running=false,session=0;
+let currentShape=null,mesh=null,zoom=4.2,lastSeen=0;
+let customCandidate=null,customStreak=0;
 
 // THREE.JS
 
-const scene = new THREE.Scene();
+const scene=new THREE.Scene();
+const camera3d=new THREE.PerspectiveCamera(40,1,.1,100);
+camera3d.position.set(0,.8,zoom);
+camera3d.lookAt(0,0,0);
 
-const camera3d = new THREE.PerspectiveCamera(
-  40, 1, 0.1, 100
-);
-
-camera3d.position.set(0, 0.8, zoom);
-camera3d.lookAt(0, 0, 0);
-
-const renderer = new THREE.WebGLRenderer({
-  antialias: true,
-  alpha: true,
-  powerPreference: "low-power"
+const renderer=new THREE.WebGLRenderer({
+antialias:true,alpha:true,powerPreference:"low-power"
 });
-
-renderer.setPixelRatio(
-  Math.min(window.devicePixelRatio || 1, 1.5)
-);
-
-renderer.setClearColor(0x000000, 0);
+renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));
+renderer.setClearColor(0x000000,0);
 host.appendChild(renderer.domElement);
 
-scene.add(
-  new THREE.HemisphereLight(
-    0xffffff, 0x91b0c3, 2.2
-  )
-);
-
-const light = new THREE.DirectionalLight(
-  0xffffff, 2.2
-);
-
-light.position.set(3, 5, 6);
+scene.add(new THREE.HemisphereLight(0xffffff,0x91b0c3,2.2));
+const light=new THREE.DirectionalLight(0xffffff,2.2);
+light.position.set(3,5,6);
 scene.add(light);
 
-function resize3D() {
-  const w = host.clientWidth;
-  const h = host.clientHeight;
-
-  if (!w || !h) return;
-
-  camera3d.aspect = w / h;
-  camera3d.updateProjectionMatrix();
-  renderer.setSize(w, h, false);
+function resize3D(){
+const w=host.clientWidth,h=host.clientHeight;
+if(!w||!h)return;
+camera3d.aspect=w/h;
+camera3d.updateProjectionMatrix();
+renderer.setSize(w,h,false);
 }
-
 resize3D();
-window.addEventListener("resize", resize3D);
+window.addEventListener("resize",resize3D);
+if(window.ResizeObserver)new ResizeObserver(resize3D).observe(host);
 
-if (window.ResizeObserver) {
-  new ResizeObserver(resize3D).observe(host);
+function setZoom(value){
+zoom=Math.max(2.3,Math.min(9,value));
+camera3d.position.set(0,zoom*.19,zoom);
+camera3d.lookAt(0,0,0);
 }
 
-// PUTAR DAN ZUM
+const pointers=new Map();
+let previousPinch=null;
 
-function setZoom(value) {
-  zoom = Math.max(2.3, Math.min(9, value));
-  camera3d.position.set(0, zoom * 0.19, zoom);
-  camera3d.lookAt(0, 0, 0);
-}
-
-const pointers = new Map();
-let previousPinch = null;
-
-host.addEventListener("pointerdown", e => {
-  pointers.set(e.pointerId, {
-    x: e.clientX,
-    y: e.clientY
-  });
-  host.setPointerCapture(e.pointerId);
+host.addEventListener("pointerdown",e=>{
+pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+host.setPointerCapture(e.pointerId);
 });
 
-host.addEventListener("pointermove", e => {
-  if (!pointers.has(e.pointerId)) return;
+host.addEventListener("pointermove",e=>{
+if(!pointers.has(e.pointerId))return;
+const old=pointers.get(e.pointerId);
+pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+if(!mesh)return;
 
-  const previous = pointers.get(e.pointerId);
-
-  pointers.set(e.pointerId, {
-    x: e.clientX,
-    y: e.clientY
-  });
-
-  if (!mesh) return;
-
-  if (pointers.size === 1) {
-    mesh.rotation.y +=
-      (e.clientX - previous.x) * 0.012;
-
-    mesh.rotation.x +=
-      (e.clientY - previous.y) * 0.012;
-
-  } else if (pointers.size === 2) {
-    const p = [...pointers.values()];
-
-    const distance = Math.hypot(
-      p[0].x - p[1].x,
-      p[0].y - p[1].y
-    );
-
-    if (previousPinch !== null) {
-      setZoom(
-        zoom + (previousPinch - distance) * 0.012
-      );
-    }
-
-    previousPinch = distance;
-  }
+if(pointers.size===1){
+mesh.rotation.y+=(e.clientX-old.x)*.012;
+mesh.rotation.x+=(e.clientY-old.y)*.012;
+}else if(pointers.size===2){
+const p=[...pointers.values()];
+const distance=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y);
+if(previousPinch!==null)setZoom(zoom+(previousPinch-distance)*.012);
+previousPinch=distance;
+}
 });
 
-function endPointer(e) {
-  pointers.delete(e.pointerId);
-  previousPinch = null;
+function endPointer(e){pointers.delete(e.pointerId);previousPinch=null}
+host.addEventListener("pointerup",endPointer);
+host.addEventListener("pointercancel",endPointer);
+host.addEventListener("wheel",e=>{e.preventDefault();setZoom(zoom+Math.sign(e.deltaY)*.3)},{passive:false});
+
+// MODEL 3D
+
+function makeGeometry(name){
+switch(name){
+case "kubus":return new THREE.BoxGeometry(1.7,1.7,1.7);
+case "kuboid":return new THREE.BoxGeometry(2.1,1.3,1.4);
+case "prisma segi tiga":{
+const s=new THREE.Shape();
+s.moveTo(-1,-.7);s.lineTo(1,-.7);s.lineTo(0,.95);s.closePath();
+const g=new THREE.ExtrudeGeometry(s,{depth:1.3,bevelEnabled:false});
+g.translate(0,0,-.65);return g;
+}
+case "kon":return new THREE.ConeGeometry(.95,1.9,48);
+case "silinder":return new THREE.CylinderGeometry(.9,.9,1.8,48);
+case "sfera":return new THREE.SphereGeometry(1,32,24);
+case "piramid segi empat sama":return new THREE.CylinderGeometry(0,1.15,1.9,4,1);
+default:return null;
+}
 }
 
-host.addEventListener("pointerup", endPointer);
-host.addEventListener("pointercancel", endPointer);
-
-host.addEventListener("wheel", e => {
-  e.preventDefault();
-  setZoom(zoom + Math.sign(e.deltaY) * 0.3);
-}, { passive: false });
-
-// TUJUH MODEL 3D
-
-function makeGeometry(name) {
-  switch (name) {
-    case "kubus":
-      return new THREE.BoxGeometry(1.7, 1.7, 1.7);
-
-    case "kuboid":
-      return new THREE.BoxGeometry(2.1, 1.3, 1.4);
-
-    case "prisma segi tiga": {
-      const shape = new THREE.Shape();
-
-      shape.moveTo(-1, -0.7);
-      shape.lineTo(1, -0.7);
-      shape.lineTo(0, 0.95);
-      shape.closePath();
-
-      const g = new THREE.ExtrudeGeometry(
-        shape,
-        {
-          depth: 1.3,
-          bevelEnabled: false
-        }
-      );
-
-      g.translate(0, 0, -0.65);
-      return g;
-    }
-
-    case "kon":
-      return new THREE.ConeGeometry(
-        0.95, 1.9, 48
-      );
-
-    case "silinder":
-      return new THREE.CylinderGeometry(
-        0.9, 0.9, 1.8, 48
-      );
-
-    case "sfera":
-      return new THREE.SphereGeometry(
-        1, 32, 24
-      );
-
-    case "piramid segi empat sama":
-      return new THREE.CylinderGeometry(
-        0, 1.15, 1.9, 4, 1
-      );
-
-    default:
-      return null;
-  }
+function removeShape(){
+if(!mesh)return;
+scene.remove(mesh);
+mesh.traverse(child=>{
+if(child.geometry)child.geometry.dispose();
+if(child.material)child.material.dispose();
+});
+mesh=null;
 }
 
-function removeShape() {
-  if (!mesh) return;
+function showShape(name,objectName){
+if(name===currentShape)return;
+currentShape=name;
+removeShape();
 
-  scene.remove(mesh);
-
-  mesh.traverse(child => {
-    if (child.geometry) {
-      child.geometry.dispose();
-    }
-    if (child.material) {
-      child.material.dispose();
-    }
-  });
-
-  mesh = null;
+if(!name){
+badge.textContent="Mencari bentuk...";
+info.textContent="Bentuk belum dapat dipastikan. Cuba objek lain atau ubah sudut kamera.";
+return;
 }
 
-function showShape(name, objectName) {
-  if (name === currentShape) return;
+const g=makeGeometry(name);
+if(!g)return;
 
-  currentShape = name;
-  removeShape();
+mesh=new THREE.Mesh(g,new THREE.MeshStandardMaterial({
+color:0x79c6dd,roughness:.7,transparent:true,opacity:.92
+}));
+mesh.rotation.set(.2,.4,0);
+scene.add(mesh);
+mesh.add(new THREE.LineSegments(
+new THREE.EdgesGeometry(g),
+new THREE.LineBasicMaterial({color:0x286b8a})
+));
 
-  if (!name) {
-    badge.textContent = "Mencari bentuk...";
-    info.textContent =
-      "Bentuk belum dapat dipastikan. " +
-      "Cuba objek lain atau ubah sudut kamera.";
-    return;
-  }
+badge.textContent=name.toUpperCase();
+const item=DATA[name];
+info.replaceChildren();
 
-  const geometry = makeGeometry(name);
-  if (!geometry) return;
-
-  mesh = new THREE.Mesh(
-    geometry,
-    new THREE.MeshStandardMaterial({
-      color: 0x79c6dd,
-      roughness: 0.7,
-      transparent: true,
-      opacity: 0.92
-    })
-  );
-
-  mesh.rotation.set(0.2, 0.4, 0);
-  scene.add(mesh);
-
-  mesh.add(
-    new THREE.LineSegments(
-      new THREE.EdgesGeometry(geometry),
-      new THREE.LineBasicMaterial({
-        color: 0x286b8a
-      })
-    )
-  );
-
-  badge.textContent = name.toUpperCase();
-
-  const item = DATA[name];
-
-  info.replaceChildren();
-
-  const title = document.createElement("h3");
-  title.textContent = name.toUpperCase();
-
-  const category = document.createElement("p");
-  category.textContent =
-    "Kategori: " + item.category;
-
-  const note = document.createElement("p");
-  note.className = "muted";
-  note.textContent =
-    "Cadangan berdasarkan objek: " + objectName;
-
-  const list = document.createElement("ul");
-
-  item.facts.forEach(fact => {
-    const li = document.createElement("li");
-    li.textContent = fact;
-    list.appendChild(li);
-  });
-
-  info.append(title, category, note, list);
+const title=document.createElement("h3");
+title.textContent=name.toUpperCase();
+const category=document.createElement("p");
+category.textContent="Kategori: "+item.category;
+const note=document.createElement("p");
+note.className="muted";
+note.textContent="Cadangan berdasarkan objek: "+objectName;
+const list=document.createElement("ul");
+item.facts.forEach(f=>{
+const li=document.createElement("li");li.textContent=f;list.appendChild(li);
+});
+info.append(title,category,note,list);
 }
 
-// ANIMASI
-
-let lastRender = 0;
-
-function animate(time) {
-  requestAnimationFrame(animate);
-
-  if (time - lastRender >= 33) {
-    renderer.render(scene, camera3d);
-    lastRender = time;
-  }
+let lastRender=0;
+function animate(time){
+requestAnimationFrame(animate);
+if(time-lastRender>=33){
+renderer.render(scene,camera3d);
+lastRender=time;
 }
-
+}
 requestAnimationFrame(animate);
 
-// MUATKAN MODEL KHAS JIKA ADA
+// MODEL KHAS PILIHAN
 
-async function loadCustomModel() {
-  if (customChecked) return;
+async function loadCustomModel(){
+if(customChecked)return;
+customChecked=true;
+try{
+if(!window.tmImage)throw new Error("Pustaka model tidak tersedia");
+const modelURL="./model/model.json";
+const metadataURL="./model/metadata.json";
+const response=await fetch(modelURL,{cache:"no-store"});
+if(!response.ok)throw new Error("Model belum dimuat naik");
+customModel=await tmImage.load(modelURL,metadataURL);
+modelStatus.textContent="Model pengecaman bentuk tambahan aktif.";
+}catch(e){
+customModel=null;
+modelStatus.textContent="Model tambahan belum tersedia. Pengesanan asas aktif.";
+}
+}
 
-  customChecked = true;
+// HEURISTIK KUBUS (PERCUBAAN)
+// Ini tidak membuktikan objek benar-benar kubus.
+// Hanya cuba mengenali corak grid berwarna
+// yang biasa terdapat pada Rubik's Cube.
 
-  try {
-    if (!window.tmImage) {
-      throw new Error(
-        "Pustaka model tambahan tidak tersedia."
-      );
-    }
+const sampleCanvas=document.createElement("canvas");
+sampleCanvas.width=96;sampleCanvas.height=96;
+const sampleCtx=sampleCanvas.getContext("2d",{willReadFrequently:true});
 
-    const modelURL = "./model/model.json";
-    const metadataURL = "./model/metadata.json";
+function detectRubikPattern(){
+if(video.readyState<2)return false;
+sampleCtx.drawImage(video,0,0,96,96);
+const data=sampleCtx.getImageData(0,0,96,96).data;
+const buckets=new Set();
+let colorful=0;
 
-    const response = await fetch(modelURL);
+for(let y=12;y<84;y+=4){
+for(let x=12;x<84;x+=4){
+const i=(y*96+x)*4;
+const r=data[i],g=data[i+1],b=data[i+2];
+const max=Math.max(r,g,b),min=Math.min(r,g,b);
+if(max-min<65||max<65)continue;
+colorful++;
+const key=[
+Math.round(r/85),
+Math.round(g/85),
+Math.round(b/85)
+].join("-");
+buckets.add(key);
+}
+}
 
-    if (!response.ok) {
-      throw new Error(
-        "Fail model belum dimuat naik."
-      );
-    }
-
-    customModel = await tmImage.load(
-      modelURL,
-      metadataURL
-    );
-
-    modelStatus.textContent =
-      "Model pengecaman tambahan aktif.";
-
-  } catch (error) {
-    customModel = null;
-
-    modelStatus.textContent =
-      "Model tambahan belum tersedia. " +
-      "Pengesanan asas masih aktif.";
-  }
+// Sengaja ketat supaya tidak mudah tersalah.
+// Namun imej berwarna-warni lain masih boleh
+// menyebabkan pengesanan palsu.
+return colorful>95&&buckets.size>=5;
 }
 
 // TUTUP KAMERA
 
-function stopCamera() {
-  running = false;
-  session++;
-
-  if (stream) {
-    stream.getTracks().forEach(t => t.stop());
-    stream = null;
-  }
-
-  video.srcObject = null;
-
-  ctx.clearRect(
-    0, 0,
-    overlay.width,
-    overlay.height
-  );
-
-  currentShape = null;
-  removeShape();
-
-  badge.textContent = "Sedia untuk mengimbas";
-  detectedEl.textContent = "Objek dikesan: —";
-  statusEl.textContent = "Kamera ditutup.";
-  startBtn.disabled = false;
-  lastSeen = 0;
+function stopCamera(){
+running=false;session++;
+if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}
+video.srcObject=null;
+ctx.clearRect(0,0,overlay.width,overlay.height);
+currentShape=null;removeShape();
+badge.textContent="Sedia untuk mengimbas";
+detectedEl.textContent="Objek dikesan: —";
+statusEl.textContent="Kamera ditutup.";
+startBtn.disabled=false;lastSeen=0;
+customCandidate=null;customStreak=0;
 }
 
 // BUKA KAMERA
 
-async function startCamera() {
-  stopCamera();
+async function startCamera(){
+stopCamera();
+const id=++session;
+startBtn.disabled=true;
+statusEl.textContent="Membuka kamera...";
 
-  const id = ++session;
-  startBtn.disabled = true;
-  statusEl.textContent = "Membuka kamera...";
+try{
+const newStream=await navigator.mediaDevices.getUserMedia({
+audio:false,
+video:{
+facingMode:{ideal:"environment"},
+width:{ideal:640},height:{ideal:480},
+frameRate:{ideal:24,max:30}
+}
+});
 
-  try {
-    if (!navigator.mediaDevices?.getUserMedia) {
-      throw new Error(
-        "Pelayar tidak menyokong kamera."
-      );
-    }
-
-    const newStream =
-      await navigator.mediaDevices.getUserMedia({
-        audio: false,
-        video: {
-          facingMode: { ideal: "environment" },
-          width: { ideal: 640 },
-          height: { ideal: 480 },
-          frameRate: { ideal: 24, max: 30 }
-        }
-      });
-
-    if (id !== session) {
-      newStream.getTracks().forEach(
-        t => t.stop()
-      );
-      return;
-    }
-
-    stream = newStream;
-    video.srcObject = stream;
-
-    await video.play();
-
-    statusEl.textContent =
-      "Memuatkan pengecaman...";
-
-    if (!window.cocoSsd) {
-      throw new Error(
-        "Sistem pengecaman asas gagal dimuatkan."
-      );
-    }
-
-    if (!cocoModel) {
-      cocoModel = await cocoSsd.load();
-    }
-
-    if (id !== session) return;
-
-    // Model tambahan adalah pilihan.
-    // Kamera tetap berjalan jika model tiada.
-    await loadCustomModel();
-
-    if (id !== session) return;
-
-    running = true;
-    statusEl.textContent =
-      "Kamera aktif. Halakan kepada objek.";
-
-    detect(id);
-
-  } catch (error) {
-    stopCamera();
-    statusEl.textContent =
-      "Ralat: " + error.message;
-  }
+if(id!==session){
+newStream.getTracks().forEach(t=>t.stop());
+return;
 }
 
-// GABUNGKAN PENGESANAN
+stream=newStream;
+video.srcObject=stream;
+await video.play();
 
-async function detect(id) {
-  if (!running || id !== session) return;
+statusEl.textContent="Memuatkan pengesanan...";
+if(!window.cocoSsd)throw new Error("COCO-SSD gagal dimuatkan");
+if(!cocoModel)cocoModel=await cocoSsd.load();
+if(id!==session)return;
 
-  try {
-    if (video.readyState >= 2) {
-      const predictions =
-        await cocoModel.detect(video);
+await loadCustomModel();
+if(id!==session)return;
 
-      if (!running || id !== session) return;
-
-      overlay.width = video.videoWidth;
-      overlay.height = video.videoHeight;
-
-      ctx.clearRect(
-        0, 0,
-        overlay.width,
-        overlay.height
-      );
-
-      const found = predictions
-        .filter(p => p.score >= 0.55)
-        .sort((a, b) => b.score - a.score);
-
-      found.forEach(p => {
-        const [x, y, w, h] = p.bbox;
-
-        ctx.strokeStyle = "#aee9fb";
-        ctx.lineWidth = 3;
-        ctx.strokeRect(x, y, w, h);
-
-        const label =
-          p.class + " " +
-          Math.round(p.score * 100) + "%";
-
-        ctx.font = "17px Arial";
-
-        const labelWidth = Math.max(
-          0,
-          Math.min(
-            ctx.measureText(label).width + 14,
-            overlay.width - x
-          )
-        );
-
-        ctx.fillStyle = "#173b4d";
-        ctx.fillRect(
-          x,
-          Math.max(0, y - 27),
-          labelWidth,
-          27
-        );
-
-        ctx.fillStyle = "#ffffff";
-        ctx.fillText(
-          label,
-          x + 6,
-          Math.max(19, y - 7)
-        );
-      });
-
-      let selected = null;
-      let objectName = "";
-
-      // Cuba model khas terlebih dahulu.
-      if (customModel) {
-        const customResults =
-          await customModel.predict(video);
-
-        if (!running || id !== session) return;
-
-        const best = customResults
-          .slice()
-          .sort(
-            (a, b) =>
-              b.probability - a.probability
-          )[0];
-
-        if (
-          best &&
-          best.probability >= 0.85 &&
-          customMapping[
-            best.className.trim().toLowerCase()
-          ]
-        ) {
-          objectName = best.className;
-
-          selected = customMapping[
-            best.className.trim().toLowerCase()
-          ];
-        }
-      }
-
-      // Jika model khas tidak yakin,
-      // gunakan COCO-SSD seperti V3 stabil.
-      if (!selected) {
-        const matched = found.find(
-          p => cocoMapping[p.class]
-        );
-
-        if (matched) {
-          selected = cocoMapping[matched.class];
-          objectName = matched.class;
-        }
-      }
-
-      if (selected) {
-        lastSeen = Date.now();
-
-        detectedEl.textContent =
-          "Objek dikesan: " + objectName;
-
-        showShape(selected, objectName);
-
-      } else if (
-        Date.now() - lastSeen > 2200
-      ) {
-        detectedEl.textContent =
-          "Objek dikesan: —";
-
-        showShape(null);
-      }
-    }
-
-  } catch (error) {
-    statusEl.textContent =
-      "Ralat pengecaman: " + error.message;
-  }
-
-  if (running && id === session) {
-    setTimeout(() => detect(id), 700);
-  }
+running=true;
+statusEl.textContent="Kamera aktif. Halakan kepada objek.";
+detect(id);
+}catch(e){
+stopCamera();
+statusEl.textContent="Ralat: "+e.message;
+}
 }
 
-// BUTANG
+// PENGESANAN LANGSUNG
 
-document.getElementById("start")
-  .addEventListener("click", startCamera);
+async function detect(id){
+if(!running||id!==session)return;
 
-document.getElementById("stop")
-  .addEventListener("click", stopCamera);
+try{
+if(video.readyState>=2){
+const predictions=await cocoModel.detect(video);
+if(!running||id!==session)return;
 
-window.addEventListener("pagehide", stopCamera);
+overlay.width=video.videoWidth;
+overlay.height=video.videoHeight;
+ctx.clearRect(0,0,overlay.width,overlay.height);
 
+const found=predictions
+.filter(p=>p.score>=.55)
+.sort((a,b)=>b.score-a.score);
+
+found.forEach(p=>{
+const [x,y,w,h]=p.bbox;
+ctx.strokeStyle="#aee9fb";
+ctx.lineWidth=3;
+ctx.strokeRect(x,y,w,h);
+ctx.font="17px Arial";
+const label=p.class+" "+Math.round(p.score*100)+"%";
+const labelWidth=Math.max(0,Math.min(ctx.measureText(label).width+14,overlay.width-x));
+ctx.fillStyle="#173b4d";
+ctx.fillRect(x,Math.max(0,y-27),labelWidth,27);
+ctx.fillStyle="white";
+ctx.fillText(label,x+6,Math.max(19,y-7));
+});
+
+let selected=null,objectName="";
+
+// 1. MODEL KHAS
+if(customModel){
+const results=await customModel.predict(video);
+if(!running||id!==session)return;
+const best=results.slice().sort((a,b)=>b.probability-a.probability)[0];
+if(best&&best.probability>=.85){
+const key=best.className.trim().toLowerCase();
+if(customMapping[key]){
+if(customCandidate===key)customStreak++;
+else{customCandidate=key;customStreak=1}
+if(customStreak>=2){
+selected=customMapping[key];
+objectName=best.className;
+}
+}
+}
+}
+
+// 2. COCO-SSD
+if(!selected){
+const matched=found.find(p=>cocoMapping[p.class]);
+if(matched){
+selected=cocoMapping[matched.class];
+objectName=matched.class;
+}
+}
+
+// 3. HEURISTIK RUBIK (EKSPERIMEN)
+// Hanya aktif jika tiada model/objek lain dikesan.
+if(!selected&&!customModel&&detectRubikPattern()){
+selected="kubus";
+objectName="Kemungkinan corak Rubik's Cube (eksperimen)";
+}
+
+if(selected){
+lastSeen=Date.now();
+detectedEl.textContent="Objek dikesan: "+objectName;
+showShape(selected,objectName);
+}else if(Date.now()-lastSeen>2200){
+detectedEl.textContent="Objek dikesan: —";
+showShape(null);
+}
+}
+}catch(e){
+statusEl.textContent="Ralat pengecaman: "+e.message;
+}
+
+if(running&&id===session)setTimeout(()=>detect(id),700);
+}
+
+document.getElementById("start").addEventListener("click",startCamera);
+document.getElementById("stop").addEventListener("click",stopCamera);
+window.addEventListener("pagehide",stopCamera);
 </script>
 </body>
 </html>
